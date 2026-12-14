@@ -5,6 +5,10 @@ parser rebuilds the table's visual rows from word positions: words whose vertica
 positions line up are treated as one row. A row is a county name (e.g. "001 - Appling
 County") followed by one count per year. The county rows must add up to the report's
 Total row, or nothing is saved.
+
+Saves each South Georgia county, plus a Georgia statewide figure: the sum of the rows for
+Georgia's counties (so out-of-state or unknown home counties are not counted). If the
+Georgia county rows can't be recognized, the report's Total row is used instead.
 """
 import re
 
@@ -13,9 +17,12 @@ import pdfplumber
 from ..config import county_fips_for_name
 from .base import Obs, Parsed, ParseError
 
-VERSION = "gdc_county_releases/2"
+VERSION = "gdc_county_releases/3"
+METRIC = "prison_releases_home_county"
 YEAR = re.compile(r"(?:CY)?(20\d{2})")
 NUM = re.compile(r"^[\d,]+$")
+GA_COUNTY_ROW = re.compile(r"^\d{3}\s*-\s*.+\bcounty$", re.I)   # "001 - Appling County"
+MIN_GA_COUNTIES = 100       # Georgia has 159; fewer recognized means the labels changed
 LINE_TOLERANCE = 3          # points; words this close vertically are on the same row
 
 
@@ -77,8 +84,17 @@ def parse(path: str) -> Parsed:
     for label, values in by_label.items():
         fips = county_fips_for_name(label)
         if fips:
-            out.observations += [Obs("prison_releases_home_county", f"CY{y}", v, fips)
+            out.observations += [Obs(METRIC, f"CY{y}", v, fips)
                                  for y, v in zip(years, values)]
     if not out.observations:
         raise ParseError("no South Georgia counties found in the table")
+
+    # Georgia statewide: releases to Georgia home counties.
+    ga_rows = [v for label, v in by_label.items() if GA_COUNTY_ROW.match(label)]
+    if len(ga_rows) >= MIN_GA_COUNTIES:
+        statewide = [sum(v[i] for v in ga_rows) for i in range(len(years))]
+    else:
+        statewide = totals
+    if statewide:
+        out.observations += [Obs(METRIC, f"CY{y}", v) for y, v in zip(years, statewide)]
     return out

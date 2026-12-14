@@ -6,11 +6,17 @@ allowlist:
     - cjcc.georgia.gov         # Criminal Justice Coordinating Council
     - pap.georgia.gov          # Board of Pardons and Paroles
     - dlg.usg.edu              # Digital Library of Georgia
+    - dol.georgia.gov          # Department of Labor
+    - dca.georgia.gov          # Department of Community Affairs
+    - dbhdd.georgia.gov        # Dept. of Behavioral Health and Developmental Disabilities
+    - tcsg.edu                 # Technical College System of Georgia
+    - savannahtech.edu         # Savannah Technical College (TCSG)
   county: []                   # add county .gov domains one at a time
   research:
     - nij.ojp.gov
     - bjs.ojp.gov
     - catalog.data.gov
+    - www2.census.gov          # U.S. Census Bureau data files
     # Any other research source needs a DOI verified through Crossref.
   community:
     - 9to5.org
@@ -58,6 +64,26 @@ sources:
     index_text: false
     poll_minutes: 60
 
+  - key: gdc_reconviction_3yr_fy
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: single_url
+    url: "https://gdc.georgia.gov/document/statistical-trend-reports/3-year-reconviction-fiscal-years/download"
+    parser: gdc_reconviction_3yr
+    index_text: false
+    poll_minutes: 1440
+
+  # Census county population (for per-capita figures). Each spring the Census Bureau
+  # publishes a new release with a new address: update the url, but keep the key.
+  - key: census_county_population
+    agency: U.S. Census Bureau
+    source_type: research
+    kind: single_url
+    url: "https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv"
+    parser: census_county_population
+    index_text: false
+    poll_minutes: 10080
+
   # ---- Government documents (searchable) ----
   - key: gdc_release_profile_fy
     agency: Georgia Department of Corrections
@@ -97,6 +123,100 @@ sources:
     source_type: research
     kind: single_url
     url: "https://nij.ojp.gov/index%2Ephp/funding/recidivism-forecasting-challenge"
+    index_text: true
+    poll_minutes: 10080
+
+  # ---- Reentry resources by topic (searchable) ----
+  # Employment
+  - key: dol_federal_bonding
+    agency: Georgia Department of Labor
+    source_type: state
+    kind: single_url
+    url: "https://dol.georgia.gov/node/18206"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dol_federal_bonding_fact_sheet
+    agency: Georgia Department of Labor
+    source_type: state
+    kind: single_url
+    url: "https://dol.georgia.gov/document/job-search/federal-bonding-fact-sheet/download"
+    index_text: true
+    poll_minutes: 10080
+
+  # Housing
+  - key: dca_reentry_partnership_housing
+    agency: Georgia Department of Community Affairs
+    source_type: state
+    kind: single_url
+    url: "https://dca.georgia.gov/node/2781"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dcs_housing_programs
+    agency: Georgia Department of Community Supervision
+    source_type: state
+    kind: single_url
+    url: "https://dcs.georgia.gov/node/121"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dcs_rph_faq
+    agency: Georgia Department of Community Supervision
+    source_type: state
+    kind: single_url
+    url: "https://dcs.georgia.gov/document/document/reentry-partnership-housing-faq-handoutpdf/download"
+    index_text: true
+    poll_minutes: 10080
+
+  # Health care and recovery
+  - key: dbhdd_returning_citizens_mental_health
+    agency: Georgia Dept. of Behavioral Health and Developmental Disabilities
+    source_type: state
+    kind: single_url
+    url: "https://dbhdd.georgia.gov/document/publication/collaborative-initiatives-returning-citizens-mental-illness-and-housing/download"
+    index_text: true
+    poll_minutes: 10080
+
+  # IDs, finances and legal obligations
+  - key: gdc_dds_id_partnership
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: single_url
+    url: "https://gdc.georgia.gov/node/1581"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: pap_pardons_restoration_rights
+    agency: Georgia State Board of Pardons and Paroles
+    source_type: state
+    kind: single_url
+    url: "https://pap.georgia.gov/node/25"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: gdc_transitional_services_fact_sheet
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: single_url
+    url: "https://gdc.georgia.gov/document/fact-sheets/transitional-services-fact-sheet/download"
+    index_text: true
+    poll_minutes: 10080
+
+  # Education and digital skills
+  - key: tcsg_adult_education
+    agency: Technical College System of Georgia
+    source_type: state
+    kind: single_url
+    url: "https://tcsg.edu/?p=65990"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: savannah_tech_adult_education
+    agency: Savannah Technical College
+    source_type: state
+    kind: single_url
+    url: "https://savannahtech.edu/?p=312"
     index_text: true
     poll_minutes: 10080
 
