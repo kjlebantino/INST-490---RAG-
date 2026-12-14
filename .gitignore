@@ -1,0 +1,12 @@
+# Private settings: never upload
+.env
+
+# Created on each computer
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Collected data
+raw/
+reentry-cache/
