@@ -1,0 +1,187 @@
+# Every URL the pipeline fetches must pass the allowlist for its source_type.
+allowlist:
+  state:
+    - gdc.georgia.gov          # Department of Corrections
+    - dcs.georgia.gov          # Department of Community Supervision
+    - cjcc.georgia.gov         # Criminal Justice Coordinating Council
+    - pap.georgia.gov          # Board of Pardons and Paroles
+    - dlg.usg.edu              # Digital Library of Georgia
+  county: []                   # add county .gov domains one at a time
+  research:
+    - nij.ojp.gov
+    - bjs.ojp.gov
+    - catalog.data.gov
+    # Any other research source needs a DOI verified through Crossref.
+  community:
+    - 9to5.org
+    - abetterglynn.org
+    - barredbusiness.org
+    - blackmendecide.com
+    - thepeoplesagenda.org
+    - galeo.org
+    - gjp.org
+    - gamvp.org
+    - latinocf.org
+    - migrantequity.org
+    - peachconcernedcitizens.com
+    - progeorgia.org
+    - restoreher.us
+    - womenontherisega.org
+
+community_defaults: &community
+  source_type: community
+  kind: site_crawl
+  max_pages: 40
+  crawl_delay_seconds: 3
+  index_text: true
+  poll_minutes: 1440
+
+sources:
+  # ---- Statistics (parsed into the observations table) ----
+  - key: gdc_friday_report
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: dated_url
+    url_template: "https://gdc.georgia.gov/document/standing-statistical-reports/fridayreport{date:%Y%m%d}pdf/download"
+    weekday: 4
+    lookback_weeks: 8          # catches up on editions missed while the computer was off
+    parser: gdc_friday_mo02
+    index_text: false
+    poll_minutes: 30
+
+  - key: gdc_releases_by_home_county
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: single_url
+    url: "https://gdc.georgia.gov/document/statistical-trend-reports/inmate-release-county-calendar-year/download"
+    parser: gdc_county_releases
+    index_text: false
+    poll_minutes: 60
+
+  # ---- Government documents (searchable) ----
+  - key: gdc_release_profile_fy
+    agency: Georgia Department of Corrections
+    source_type: state
+    kind: yearly_url
+    url_template: "https://gdc.georgia.gov/document/annual-statistical-reports/profile-inmate-rel-fy-{year}/download"
+    backfill_years: [2021, 2022, 2023, 2024, 2025, 2026]
+    index_text: true
+    poll_minutes: 360
+
+  - key: dcs_strategic_plan_fy2023
+    agency: Georgia Department of Community Supervision
+    source_type: state
+    kind: single_url
+    url: "https://dcs.georgia.gov/document/document/strategic-plan-fy-2020-fy-2023-fy-2023-updatepdf/download"
+    index_text: true
+    poll_minutes: 1440
+
+  - key: dcs_annual_report_2018
+    agency: Georgia Department of Community Supervision (via Digital Library of Georgia)
+    source_type: state
+    kind: single_url
+    url: "https://dlg.usg.edu/record/dlg_ggpd_y-ga-bc820-b-pa1-b2018-belec-p-btext"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dcs_annual_report_2021
+    agency: Georgia Department of Community Supervision (via Digital Library of Georgia)
+    source_type: state
+    kind: single_url
+    url: "https://dlg.usg.edu/record/dlg_ggpd_y-ga-bc820-b-pa1-b2021-belec-p-btext"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: nij_recidivism_challenge
+    agency: National Institute of Justice
+    source_type: research
+    kind: single_url
+    url: "https://nij.ojp.gov/index%2Ephp/funding/recidivism-forecasting-challenge"
+    index_text: true
+    poll_minutes: 10080
+
+  # ---- Community organizations (searchable, labeled; never statistics) ----
+  - <<: *community
+    key: community_9to5_georgia
+    agency: 9to5 Georgia
+    url: "https://9to5.org/"
+    include_pattern: "georgia"     # national organization: keep Georgia pages only
+    crawl_delay_seconds: 10        # slower, so the site is less likely to block the crawler
+
+  - <<: *community
+    key: community_a_better_glynn
+    agency: A Better Glynn
+    url: "https://abetterglynn.org/"
+
+  - <<: *community
+    key: community_barred_business
+    agency: Barred Business
+    url: "https://barredbusiness.org/"
+
+  - <<: *community
+    key: community_black_men_decide
+    agency: Black Men Decide
+    url: "https://blackmendecide.com/"
+
+  - <<: *community
+    key: community_peoples_agenda
+    agency: Coalition for the People's Agenda
+    url: "https://thepeoplesagenda.org/"
+
+  - <<: *community
+    key: community_galeo
+    agency: GALEO
+    url: "https://galeo.org/"
+
+  - <<: *community
+    key: community_georgia_justice_project
+    agency: Georgia Justice Project
+    url: "https://www.gjp.org/"
+
+  - <<: *community
+    key: community_ga_muslim_voter_project
+    agency: Georgia Muslim Voter Project
+    url: "https://www.gamvp.org/"
+
+  - <<: *community
+    key: community_latino_community_fund
+    agency: Latino Community Fund Inc.
+    url: "https://latinocf.org/"
+
+  - <<: *community
+    key: community_migrant_equity_southeast
+    agency: Migrant Equity Southeast
+    url: "https://www.migrantequity.org/"
+
+  - <<: *community
+    key: community_peach_concerned_citizens
+    agency: Peach Concerned Citizens Inc.
+    url: "https://www.peachconcernedcitizens.com/"
+
+  - <<: *community
+    key: community_progeorgia
+    agency: ProGeorgia
+    url: "https://www.progeorgia.org/"
+
+  - <<: *community
+    key: community_restoreher
+    agency: RestoreHER U.S. America
+    url: "https://www.restoreher.us/"
+
+  - <<: *community
+    key: community_women_on_the_rise
+    agency: Women on the Rise Georgia
+    url: "https://womenontherisega.org/"
+
+  # ---- Added by hand (never polled) ----
+  - key: research_manual
+    agency: Peer-reviewed research (DOI-verified)
+    source_type: research
+    kind: manual
+    index_text: true
+
+  - key: expert_input
+    agency: Subject matter experts (human-reviewed)
+    source_type: expert
+    kind: manual
+    index_text: true
