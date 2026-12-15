@@ -9,21 +9,21 @@ allowlist:
     - dol.georgia.gov          # Department of Labor
     - dca.georgia.gov          # Department of Community Affairs
     - dbhdd.georgia.gov        # Dept. of Behavioral Health and Developmental Disabilities
-    - tcsg.edu                 # Technical College System of Georgia
-    - savannahtech.edu         # Savannah Technical College (TCSG)
-  county: []                   # add county .gov domains one at a time
+    - pathways.georgia.gov     # Georgia Pathways to Coverage (Medicaid)
+    - georgiacourts.gov        # Georgia courts (judicial branch)
+    - sos.ga.gov               # Georgia Secretary of State (Elections Division)
+  county:
+    - coastalrc.ga.gov         # Coastal Regional Commission (10 coastal counties)
   research:
-    - nij.ojp.gov
-    - bjs.ojp.gov
-    - catalog.data.gov
+    - nij.ojp.gov              # National Institute of Justice
+    - bjs.ojp.gov              # Bureau of Justice Statistics
     - www2.census.gov          # U.S. Census Bureau data files
-    # Any other research source needs a DOI verified through Crossref.
-  community:
+  community:                   # organizations provided by the client
     - 9to5.org
     - abetterglynn.org
-    - barredbusiness.org
     - blackmendecide.com
     - thepeoplesagenda.org
+    - crgvotes.org
     - galeo.org
     - gjp.org
     - gamvp.org
@@ -94,22 +94,6 @@ sources:
     index_text: true
     poll_minutes: 360
 
-  - key: dcs_strategic_plan_fy2023
-    agency: Georgia Department of Community Supervision
-    source_type: state
-    kind: single_url
-    url: "https://dcs.georgia.gov/document/document/strategic-plan-fy-2020-fy-2023-fy-2023-updatepdf/download"
-    index_text: true
-    poll_minutes: 1440
-
-  - key: dcs_annual_report_2018
-    agency: Georgia Department of Community Supervision (via Digital Library of Georgia)
-    source_type: state
-    kind: single_url
-    url: "https://dlg.usg.edu/record/dlg_ggpd_y-ga-bc820-b-pa1-b2018-belec-p-btext"
-    index_text: true
-    poll_minutes: 10080
-
   - key: dcs_annual_report_2021
     agency: Georgia Department of Community Supervision (via Digital Library of Georgia)
     source_type: state
@@ -161,29 +145,62 @@ sources:
     index_text: true
     poll_minutes: 10080
 
-  - key: dcs_rph_faq
+  - key: dcs_rph_faq_page
     agency: Georgia Department of Community Supervision
     source_type: state
     kind: single_url
-    url: "https://dcs.georgia.gov/document/document/reentry-partnership-housing-faq-handoutpdf/download"
+    url: "https://dcs.georgia.gov/reentry-services/housing-programs/rph-frequently-asked-questions-full-list"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dca_housing_resources
+    agency: Georgia Department of Community Affairs
+    source_type: state
+    kind: single_url
+    url: "https://dca.georgia.gov/node/2541"
+    index_text: true
+    poll_minutes: 10080
+
+  # Transportation
+  - key: coastal_regional_coaches
+    agency: Coastal Regional Commission
+    source_type: county
+    kind: single_url
+    url: "https://www.coastalrc.ga.gov/transportation"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: pap_food_clothing_transportation
+    agency: Georgia State Board of Pardons and Paroles
+    source_type: state
+    kind: single_url
+    url: "https://pap.georgia.gov/node/2806"
     index_text: true
     poll_minutes: 10080
 
   # Health care and recovery
-  - key: dbhdd_returning_citizens_mental_health
+  - key: dbhdd_988_gcal
     agency: Georgia Dept. of Behavioral Health and Developmental Disabilities
     source_type: state
     kind: single_url
-    url: "https://dbhdd.georgia.gov/document/publication/collaborative-initiatives-returning-citizens-mental-illness-and-housing/download"
+    url: "https://dbhdd.georgia.gov/node/17021"
     index_text: true
     poll_minutes: 10080
 
+  - key: pathways_coverage_changes
+    agency: Georgia Department of Community Health (Georgia Pathways)
+    source_type: state
+    kind: single_url
+    url: "https://pathways.georgia.gov/node/1646"
+    index_text: true
+    poll_minutes: 1440          # rules are changing for 2027, so check daily
+
   # IDs, finances and legal obligations
-  - key: gdc_dds_id_partnership
+  - key: gdc_reentry_programming
     agency: Georgia Department of Corrections
     source_type: state
     kind: single_url
-    url: "https://gdc.georgia.gov/node/1581"
+    url: "https://gdc.georgia.gov/inmate-services-division-0/reentry-cognitive-programming-unit/reentry-cognitive-programming/reentry"
     index_text: true
     poll_minutes: 10080
 
@@ -195,6 +212,22 @@ sources:
     index_text: true
     poll_minutes: 10080
 
+  - key: georgia_courts_record_restriction
+    agency: Georgia courts
+    source_type: state
+    kind: single_url
+    url: "https://georgiacourts.gov/record-restrictions-expungement/"
+    index_text: true
+    poll_minutes: 10080
+
+  - key: dcs_community_resources
+    agency: Georgia Department of Community Supervision
+    source_type: state
+    kind: single_url
+    url: "https://dcs.georgia.gov/node/17116"
+    index_text: true
+    poll_minutes: 10080
+
   - key: gdc_transitional_services_fact_sheet
     agency: Georgia Department of Corrections
     source_type: state
@@ -203,24 +236,24 @@ sources:
     index_text: true
     poll_minutes: 10080
 
-  # Education and digital skills
-  - key: tcsg_adult_education
-    agency: Technical College System of Georgia
+  # Voting rights (part of IDs, finances and legal obligations). The Georgia Justice
+  # Project's voting page (gjp.org/voting) is collected through
+  # community_georgia_justice_project below, so it isn't listed separately.
+  - key: sos_elections_faq
+    agency: Georgia Secretary of State
     source_type: state
     kind: single_url
-    url: "https://tcsg.edu/?p=65990"
+    url: "https://sos.ga.gov/page/elections-faq"
     index_text: true
     poll_minutes: 10080
 
-  - key: savannah_tech_adult_education
-    agency: Savannah Technical College
-    source_type: state
-    kind: single_url
-    url: "https://savannahtech.edu/?p=312"
-    index_text: true
-    poll_minutes: 10080
+  # Education and digital skills: the Technical College System of Georgia, Savannah
+  # Technical College and Georgia Public Library Service pages are links only on the
+  # Reentry resources page (see app.py), because those sites block automated access.
+  # They are not listed here, so the pipeline never tries to collect them.
 
-  # ---- Community organizations (searchable, labeled; never statistics) ----
+  # ---- Community organizations provided by the client (searchable, labeled;
+  #      never statistics) ----
   - <<: *community
     key: community_9to5_georgia
     agency: 9to5 Georgia
@@ -234,11 +267,6 @@ sources:
     url: "https://abetterglynn.org/"
 
   - <<: *community
-    key: community_barred_business
-    agency: Barred Business
-    url: "https://barredbusiness.org/"
-
-  - <<: *community
     key: community_black_men_decide
     agency: Black Men Decide
     url: "https://blackmendecide.com/"
@@ -247,6 +275,13 @@ sources:
     key: community_peoples_agenda
     agency: Coalition for the People's Agenda
     url: "https://thepeoplesagenda.org/"
+
+  # Also on Facebook as Collective Renaissance Georgia (facebook.com/crgvotes), which
+  # can't be collected because Facebook requires signing in.
+  - <<: *community
+    key: community_collective_renaissance
+    agency: Collective Renaissance Guild
+    url: "https://crgvotes.org/"
 
   - <<: *community
     key: community_galeo
@@ -293,15 +328,250 @@ sources:
     agency: Women on the Rise Georgia
     url: "https://womenontherisega.org/"
 
-  # ---- Added by hand (never polled) ----
-  - key: research_manual
-    agency: Peer-reviewed research (DOI-verified)
-    source_type: research
-    kind: manual
-    index_text: true
+# ---- Client-provided community organizations ----
+#
+# All community organizations above were provided by the client and are kept by the
+# client's decision, including groups that focus on voting and civic engagement or work
+# outside the 43 counties (for example, Peach Concerned Citizens serves Peach, Macon,
+# Taylor and Crawford counties).
+#
+# Every client-provided organization, including Barred Business (whose site blocks
+# automated access), is listed with a link in the "Community organizations" section of
+# the Reentry resources page (COMMUNITY_ORGS in app.py).
+#
+# Pending: "TCG Impact" (link given: tgcimpact.com). The site at that address is TGC
+#   Impact, a private equity firm based in Miami, which doesn't match the other
+#   organizations. Not added until the client confirms the correct organization and link.
+#
+# ---- Removed sources (kept here as a record) ----
+#
+# nij_recidivism_dataset (National Institute of Justice, via catalog.data.gov)
+#   What it was: records on roughly 26,000 people released from Georgia prisons to
+#   parole, 2013 to 2015.
+#   Why removed: dropped in an earlier version, before it was collected. On review it
+#   doesn't fit this dashboard: one row per person (the dashboard collects totals only),
+#   locations are Census areas (PUMAs) rather than counties, it measures rearrest rather
+#   than reconviction, and it covers 2013 to 2015 only.
+#   Removed: December 2026.
+#
+# cjcc_data_sharing_concept_paper (Criminal Justice Coordinating Council)
+#   What it was: a single policy paper, not a data source.
+#   Why removed: dropped in an earlier version, before it was collected. It contained
+#   no data for the dashboard.
+#   Removed: December 2026.
+#
+# research_manual (peer-reviewed research, DOI-verified)
+#   What it was: a place to store research papers added by hand.
+#   Why removed: never used; no papers were added. The dashboard focuses on official
+#   sources that update on their own.
+#   Removed: December 2026.
+#
+# expert_input (subject matter experts, human-reviewed)
+#   What it was: written input from experts, submitted through a form on the dashboard.
+#   Why removed: the form was removed, so no new input could arrive, and none had been
+#   submitted.
+#   Removed: December 2026.
+#
+# dbhdd_returning_citizens_mental_health (Georgia DBHDD)
+#   What it was: a presentation on mental health and housing for people in the Georgia
+#   Prisoner Reentry Initiative (GA-PRI).
+#   Why removed: outdated. It was written by the Governor's Office of Transition, Support
+#   and Reentry, which became part of the Department of Community Supervision in 2015,
+#   about a five-year initiative that began in 2013-14. Replaced by dbhdd_988_gcal.
+#   Removed: December 2026.
+#
+# dcs_strategic_plan_fy2023 (Georgia Department of Community Supervision)
+#   What it was: the department's strategic plan for fiscal years 2020 to 2023.
+#   Why removed: outdated; the plan period ended in 2023.
+#   Removed: December 2026.
+#
+# gdc_dds_id_partnership (Georgia Department of Corrections)
+#   What it was: a press release about the Corrections and Driver Services ID program.
+#   Why removed: outdated; the page is a press release from August 2019. The program
+#   continues and is now covered by gdc_reentry_programming.
+#   Removed: December 2026.
+#
+# dcs_rph_faq (Georgia Department of Community Supervision)
+#   What it was: an undated PDF handout of Reentry Partnership Housing questions.
+#   Why removed: outdated. It says RPH pays for up to 3 months of housing; DCA's and
+#   DCS's current pages say up to 6 months. Replaced by dcs_rph_faq_page.
+#   Removed: December 2026.
+#
+# dcs_annual_report_2018 (Georgia Department of Community Supervision)
+#   What it was: the department's annual report for August 2017 to July 2018.
+#   Why removed: published before 2020; sources are kept to 2020 or later.
+#   Removed: December 2026.
+#
+# tcsg_adult_education (Technical College System of Georgia)
+#   What it was: the Technical College System's adult education page (GED/HiSET classes).
+#   Why removed from collection: the site blocks automated access; the pipeline's
+#   requests are sent to the site's "forbidden" page. Kept as a link only on the Reentry
+#   resources page, with a note on what the organization is. Domain tcsg.edu removed
+#   from the allowlist.
+#   Removed from collection: December 2026.
+#
+# savannah_tech_adult_education (Savannah Technical College)
+#   What it was: Savannah Tech's adult education page (GED/HiSET classes in Chatham,
+#   Bryan, Effingham and Liberty counties).
+#   Why removed from collection: the site blocks automated access (403 Forbidden). Kept
+#   as a link only on the Reentry resources page, with a note on what the organization
+#   is. Domain savannahtech.edu removed from the allowlist.
+#   Removed from collection: December 2026.
+#
+# georgia_libraries_digital_literacy (Georgia Public Library Service)
+#   What it was: an article on free digital literacy classes at Georgia public libraries.
+#   Why removed from collection: the site blocks automated access (403 Forbidden). Kept
+#   as a link only on the Reentry resources page, with a note on what the organization
+#   is. Domain georgialibraries.org removed from the allowlist.
+#   Removed from collection: December 2026.
+#
+# community_barred_business (Barred Business)
+#   What it was: website of a client-provided organization led by justice-impacted people.
+#   Why removed from collection: the site blocks automated access, including its
+#   robots.txt file (403 Forbidden). Kept by the client's decision as a link only in the
+#   Community organizations section of the Reentry resources page, with a note on what
+#   the organization does. Domain barredbusiness.org removed from the allowlist.
+#   Removed from collection: December 2026.
+#
+# Copies already collected from removed sources stay in the database but are excluded
+# from the Reentry resources passages (see SKIP_IN_TOPICS in app.py).
+#
+# Considered but not added:
+#   211 helpline: not available in all 43 counties yet (Savannah and Augusta areas only).
+#   Walking the Last Mile (Department of Labor): serves six metro Atlanta counties only.
+#   Savannah Tech "Pathway Home" grant: announced in 2021; couldn't confirm it's still active.
+#   Georgia Justice Project voting page as its own source: already collected through
+#   community_georgia_justice_project; a separate source would duplicate its passages.
 
-  - key: expert_input
-    agency: Subject matter experts (human-reviewed)
-    source_type: expert
-    kind: manual
-    index_text: true
+# ---- Added sources (kept here as a record) ----
+#
+# Statistics (added December 2026)
+#
+# gdc_reconviction_3yr_fy (Georgia Department of Corrections)
+#   Why added: provides 3-year felony reconviction rates by facility type for the
+#   Reconviction rates page. GDC publishes these rates statewide only, not by county.
+#
+# census_county_population (U.S. Census Bureau)
+#   Why added: county and Georgia population estimates, needed to show releases as
+#   "% of residents" and to compare each county with Georgia as a whole.
+#   Update the url each spring when the Census Bureau publishes new estimates.
+#
+# Reentry resources, first set (added December 2026)
+#   Why added: the Reentry resources page groups programs into six needs (Employment,
+#   Housing, Transportation, Health Care & Recovery, IDs/Finances & Legal Obligations,
+#   Education & Digital Skills). These are official state pages for those needs.
+#   Each program's reason for inclusion is also shown on the page ("why" in app.py).
+#
+# dol_federal_bonding, dol_federal_bonding_fact_sheet (Georgia Department of Labor)
+#   Employment: free bonds that protect employers who hire people with convictions.
+#
+# dca_reentry_partnership_housing (Georgia Department of Community Affairs)
+# dcs_housing_programs (Georgia Department of Community Supervision)
+#   Housing: short-term housing for people on parole or probation without an approved
+#   residence, and the THOR directory of transitional housing.
+#
+# pap_pardons_restoration_rights (State Board of Pardons and Paroles)
+#   Legal: how to apply for a pardon or restoration of civil and political rights.
+#
+# gdc_transitional_services_fact_sheet (Georgia Department of Corrections)
+#   Background on Corrections' reentry services and partner agencies.
+#
+# (tcsg_adult_education, savannah_tech_adult_education, dbhdd_returning_citizens_mental_health,
+#  gdc_dds_id_partnership and dcs_rph_faq were also added in this set and later removed;
+#  see Removed sources above.)
+#
+# Reentry resources, second set (added December 2026)
+#   Why added: to fill gaps in the first set (Transportation had nothing) and to replace
+#   outdated material, choosing programs that serve the 43 counties this dashboard covers.
+#
+# coastal_regional_coaches (Coastal Regional Commission)
+#   Transportation: public transit booked in advance, serving 10 of the 43 counties
+#   (Bryan, Bulloch, Camden, Chatham, Effingham, Glynn, Liberty, Long, McIntosh, Screven).
+#
+# pap_food_clothing_transportation (State Board of Pardons and Paroles)
+#   Transportation: lists the Community Action Agencies that together cover all 159
+#   Georgia counties with transportation and food help. Most of the page is metro
+#   Atlanta services.
+#
+# dbhdd_988_gcal (Georgia DBHDD)
+#   Health: the Georgia Crisis and Access Line and 988, free 24/7 mental health and
+#   substance use help statewide. Replaces the outdated DBHDD presentation.
+#
+# pathways_coverage_changes (Georgia Pathways to Coverage)
+#   Health: Georgia's Medicaid option for low-income adults. Checked daily because its
+#   rules change on January 1, 2027.
+#
+# georgia_courts_record_restriction (Georgia courts)
+#   Legal: official guidance on requesting a record restriction without a lawyer.
+#   (Georgia Legal Services Program, which covers all 43 counties, is linked on the
+#   Reentry resources page through the Georgia courts' self-help page.)
+#
+# dcs_community_resources (Georgia Department of Community Supervision)
+#   Legal obligations: reentry coordinators for people on probation or parole. Local
+#   coordinators cover 10 of the 43 counties; others can request help by email.
+#
+# dca_housing_resources (Georgia Department of Community Affairs)
+#   Housing: Georgia Housing Search rental listings and the Housing Navigation program.
+#
+# (georgia_libraries_digital_literacy was also added in this set and later removed from
+#  collection; see Removed sources above.)
+#
+# Replacements (added December 2026)
+#
+# gdc_reentry_programming (Georgia Department of Corrections)
+#   IDs and benefits: Corrections' current reentry unit page, listing the Driver Services
+#   ID partnership, the Vital Records partnership and Social Security benefit help.
+#   Replaces gdc_dds_id_partnership, which pointed to a 2019 press release.
+#
+# dcs_rph_faq_page (Georgia Department of Community Supervision)
+#   Housing: the current Reentry Partnership Housing questions page (up to 6 months of
+#   housing). Replaces the outdated PDF handout dcs_rph_faq.
+#
+# Client-provided organization (added December 2026)
+#
+# community_collective_renaissance (Collective Renaissance Guild)
+#   Provided by the client. A Black youth-led organization engaging young Black voters
+#   across Georgia. Its Facebook page (Collective Renaissance Georgia) is the same
+#   organization and can't be collected.
+#
+# Voting rights (added December 2026)
+#
+# sos_elections_faq (Georgia Secretary of State)
+#   Why added: the official state source on who can register and vote, including
+#   people with felony convictions. Shown on the Reentry resources page under IDs,
+#   Finances & Legal Obligations, next to the Georgia Justice Project's voting guide.
+#   Note: its wording on unpaid fines differs from GJP's guidance; the page
+#   description tells readers about the Certificate of Sentence Completion.
+#   (The Georgia Justice Project voting page, gjp.org/voting, is shown as a link on the
+#   same page and collected through community_georgia_justice_project.)
+#
+# Allowlist domains added for these sources (current):
+#   state: dol.georgia.gov, dca.georgia.gov, dbhdd.georgia.gov, pathways.georgia.gov,
+#          georgiacourts.gov, sos.ga.gov
+#   county: coastalrc.ga.gov
+#   research: www2.census.gov
+#   community: crgvotes.org
+#
+# ---- Verification log ----
+#
+# December 14, 2026: every source page opened and checked for 2020-or-later content.
+#   Fixed: Coastal Regional Coaches fare ($5 one-way, not $3) and reservation deadline;
+#   DCS reentry coordinators limited to 10 of the 43 counties.
+#   Removed: gdc_dds_id_partnership, dcs_rph_faq, dcs_annual_report_2018 (see Removed
+#   sources).
+#   Kept with notes: dcs_annual_report_2021 and nij_recidivism_challenge (2021,
+#   background only); community_black_men_decide (site content covers 2022-2024).
+#   Community organizations: all active in 2025-2026; kept as provided by the client.
+#
+# December 14, 2026 (pipeline log review): four sites block automated access and were
+#   removed from collection: tcsg_adult_education, savannah_tech_adult_education,
+#   georgia_libraries_digital_literacy and community_barred_business. All four remain
+#   as links only in app.py, each with a note on what the organization is for.
+#   Women on the Rise and Collective Renaissance hadn't been reached yet because the
+#   pipeline was restarted before finishing the community sites; not blocked.
+#
+# December 14, 2026 (voting rights): added sos_elections_faq; checked the Secretary of
+#   State's Elections FAQ (current, 2026) and the Georgia Justice Project's voting page
+#   and 2026 voting card. They differ on whether unpaid fines affect eligibility.
+#
+#   Next check due: March 2027, and right after Georgia Pathways changes January 1, 2027.

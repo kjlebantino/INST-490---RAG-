@@ -66,82 +66,287 @@ RELEASE_DEFINITIONS = [
 ]
 
 # Reentry topics: a search phrase used to find related passages in collected documents,
-# and key programs shown as links (name, agency, url, short description).
+# and key programs shown as links. Each program has:
+#   name, agency, url, desc  -> what the program offers
+#   type                     -> "Built for reentry" or "Open to everyone" (kept for
+#                               reference; not shown on the page)
+#   why                      -> why it's included (shown under the program)
+#   link_only (optional)     -> a note on what the organization is, for sites that block
+#                               automated access. These are links only: they are not in
+#                               config/sources.yaml, so the pipeline never collects them.
+# Last verified: December 14, 2026 (see the verification notes in config/sources.yaml).
+REENTRY = "Built for reentry"
+EVERYONE = "Open to everyone"
+LINK_ONLY_NOTE = ("This website blocks automated access, so the dashboard doesn't collect "
+                  "or search its pages; the link is provided for reference.")
+COMMUNITY_VIEWS = ("Passages from community organizations' websites show each "
+                   "organization's own views, not official information.")
+
 TOPICS = {
     "Employment": {
         "query": "finding a job after prison, employers hiring people with criminal records, "
                  "job training and career centers",
         "links": [
-            ("Federal Bonding Program", "Georgia Department of Labor",
-             "https://dol.georgia.gov/node/18206",
-             "Free bonds that protect an employer during a new hire's first six months, for "
-             "job seekers whose records make them hard to hire, including people with "
-             "convictions. Available through Department of Labor career centers."),
+            {"name": "Federal Bonding Program", "agency": "Georgia Department of Labor",
+             "url": "https://dol.georgia.gov/node/18206",
+             "desc": "Free bonds that protect an employer during a new hire's first six "
+                     "months, for job seekers whose records make them hard to hire, "
+                     "including people with convictions. Available through Department of "
+                     "Labor career centers.",
+             "type": REENTRY,
+             "why": "It lowers a common hiring barrier for people with convictions, at no "
+                    "cost to the job seeker or employer, and is available statewide."},
         ],
     },
     "Housing": {
         "query": "housing after release from prison, transitional housing, place to live, "
                  "rent and shelter",
         "links": [
-            ("Reentry Partnership Housing", "Georgia Department of Community Affairs",
-             "https://dca.georgia.gov/node/2781",
-             "Short-term housing and food for people on parole or probation who don't have "
-             "an approved place to live. Placements go through Community Supervision."),
-            ("Housing programs and THOR directory", "Georgia Department of Community Supervision",
-             "https://dcs.georgia.gov/node/121",
-             "Includes THOR, an online directory of community housing options for people "
-             "under supervision."),
+            {"name": "Reentry Partnership Housing",
+             "agency": "Georgia Department of Community Affairs",
+             "url": "https://dca.georgia.gov/node/2781",
+             "desc": "Short-term housing (up to 6 months) and food for people on state parole "
+                     "or probation who don't have an approved place to live. Requests go "
+                     "through the person's supervision officer or Corrections case manager.",
+             "type": REENTRY,
+             "why": "It's Georgia's main housing program for people leaving prison who have "
+                    "nowhere approved to live."},
+            {"name": "Housing programs and THOR directory",
+             "agency": "Georgia Department of Community Supervision",
+             "url": "https://dcs.georgia.gov/node/121",
+             "desc": "Includes THOR, an online directory of community housing options for "
+                     "people under supervision.",
+             "type": REENTRY,
+             "why": "It helps people on probation or parole find housing that works with "
+                    "their supervision."},
+            {"name": "Georgia Housing Search and Housing Navigation",
+             "agency": "Georgia Department of Community Affairs",
+             "url": "https://dca.georgia.gov/node/2541",
+             "desc": "Georgia Housing Search lists rental properties around the state, and "
+                     "the Housing Navigation program helps people find an affordable place "
+                     "to live.",
+             "type": EVERYONE,
+             "why": "It helps people find longer-term housing after short-term reentry "
+                    "housing ends."},
         ],
     },
     "Transportation": {
         "query": "transportation after release, getting to work or appointments, driver's "
                  "license, bus and rides",
-        "links": [],
+        "links": [
+            {"name": "Coastal Regional Coaches", "agency": "Coastal Regional Commission",
+             "url": "https://www.coastalrc.ga.gov/transportation",
+             "desc": "Public transit for any purpose in Bryan, Bulloch, Camden, Chatham, "
+                     "Effingham, Glynn, Liberty, Long, McIntosh and Screven counties. Weekdays "
+                     "7 a.m. to 5 p.m.; book by noon the day before. $5 one-way ($10 round "
+                     "trip) within one county, plus $5 for each county line crossed.",
+             "type": EVERYONE,
+             "why": "Getting to work, appointments and supervision meetings is a common "
+                    "challenge after release, and this service covers 10 of the 43 counties."},
+            {"name": "Community Action Agencies",
+             "agency": "Listed by the State Board of Pardons and Paroles",
+             "url": "https://pap.georgia.gov/node/2806",
+             "desc": "Twenty agencies that together serve every Georgia county and can help "
+                     "with transportation and food. Most of this page lists metro Atlanta "
+                     "services; look for the Community Action Agencies link to find the "
+                     "agency nearest you.",
+             "type": EVERYONE,
+             "why": "The parole board lists these agencies as a resource for people under "
+                    "its supervision, and they serve every county."},
+        ],
     },
     "Health Care & Recovery": {
         "query": "health care after prison, mental health services, substance use treatment "
                  "and recovery, medication",
         "links": [
-            ("Returning citizens with mental illness", "Georgia DBHDD",
-             "https://dbhdd.georgia.gov/document/publication/collaborative-initiatives-returning-citizens-mental-illness-and-housing/download",
-             "How state agencies coordinate mental health care and housing for people "
-             "leaving prison with a mental health classification."),
+            {"name": "Georgia Crisis and Access Line (GCAL) and 988",
+             "agency": "Georgia Dept. of Behavioral Health and Developmental Disabilities",
+             "url": "https://dbhdd.georgia.gov/node/17021",
+             "desc": "Free help with mental health and substance use, 24 hours a day, "
+                     "anywhere in Georgia. Call 1-800-715-4225, or call or text 988. "
+                     "Counselors can connect people to local treatment, send mobile crisis "
+                     "teams, and help find detox beds.",
+             "type": EVERYONE,
+             "why": "Mental health and substance use support is a common need after release, "
+                    "and this line is free and available in every county."},
+            {"name": "Georgia Pathways to Coverage (Medicaid)",
+             "agency": "Georgia Department of Community Health",
+             "url": "https://pathways.georgia.gov/node/1646",
+             "desc": "Health coverage for low-income adults who report work, school, job "
+                     "training or volunteering. The rules change on January 1, 2027, so check "
+                     "the linked page for current eligibility.",
+             "type": EVERYONE,
+             "why": "People leaving prison often have no health coverage, and this is "
+                    "Georgia's coverage option for low-income adults."},
         ],
     },
     "IDs, Finances & Legal Obligations": {
         "query": "state ID and birth certificate after release, fines, fees, restitution, "
-                 "child support, pardon, restoring rights, clearing a criminal record",
+                 "child support, pardon, restoring rights, clearing a criminal record, "
+                 "voting rights after a felony conviction, registering to vote",
         "links": [
-            ("State ID at release", "Georgia Department of Corrections",
-             "https://gdc.georgia.gov/node/1581",
-             "Corrections and the Department of Driver Services provide a state ID or "
-             "renewed driver's license at release, with help getting documents like a "
-             "birth certificate."),
-            ("Pardons and Restoration of Rights", "State Board of Pardons and Paroles",
-             "https://pap.georgia.gov/node/25",
-             "How to apply for a pardon or to restore civil and political rights, such as "
-             "serving on a jury or holding office. Applications are online."),
-            ("Record restriction", "Georgia Justice Project (community organization)",
-             "https://www.gjp.org/record-restriction-expungement/",
-             "Guidance on restricting (sealing) criminal records in Georgia."),
+            {"name": "Reentry services: IDs, vital records and benefits",
+             "agency": "Georgia Department of Corrections",
+             "url": "https://gdc.georgia.gov/inmate-services-division-0/reentry-cognitive-programming-unit/reentry-cognitive-programming/reentry",
+             "desc": "Corrections' reentry unit works with the Department of Driver Services "
+                     "and Vital Records to help people leave prison with a state ID and "
+                     "documents like a birth certificate, and helps with Social Security "
+                     "benefit applications. A 2025 state law requires Corrections, when "
+                     "asked, to help people without an ID get one.",
+             "type": REENTRY,
+             "why": "An ID and birth certificate are needed for jobs, housing and benefits, "
+                    "and this is Corrections' own program for providing them at release."},
+            {"name": "Pardons and Restoration of Rights",
+             "agency": "State Board of Pardons and Paroles",
+             "url": "https://pap.georgia.gov/node/25",
+             "desc": "How to apply for a pardon or to restore civil and political rights, "
+                     "such as serving on a jury or holding office. Applications are online "
+                     "only, and there is no fee. The right to vote doesn't require an "
+                     "application; see the voting resources below.",
+             "type": REENTRY,
+             "why": "It restores rights lost with a conviction, and a pardon can help with "
+                    "jobs and education."},
+            {"name": "Voting with a conviction record",
+             "agency": "Georgia Justice Project (community organization)",
+             "url": "https://www.gjp.org/voting/",
+             "desc": "Explains when people with a conviction record can vote in Georgia. The "
+                     "right to vote returns automatically once the full sentence "
+                     "(incarceration, parole and probation) is complete, and the person then "
+                     "re-registers; no pardon or record restriction is needed. Anyone unsure "
+                     "whether their sentence is complete can request a Certificate of "
+                     "Sentence Completion from the Department of Community Supervision.",
+             "type": REENTRY,
+             "why": "Many people don't know their right to vote returns automatically after "
+                    "their sentence, and this client-provided organization's guide is "
+                    "written for people with records."},
+            {"name": "Elections FAQ: who can register and vote",
+             "agency": "Georgia Secretary of State",
+             "url": "https://sos.ga.gov/page/elections-faq",
+             "desc": "The state's official answers on who can register to vote, including "
+                     "people with felony convictions, with links to online registration and "
+                     "My Voter Page. Its wording on unpaid fines differs from some advocacy "
+                     "guides, so anyone unsure of their status can request a Certificate of "
+                     "Sentence Completion before registering.",
+             "type": EVERYONE,
+             "why": "It's the official state source on voter eligibility and registration."},
+            {"name": "Georgia Legal Services Program",
+             "agency": "Listed on the Georgia courts' self-help page",
+             "url": "https://georgiacourts.gov/tag/self-help",
+             "desc": "Legal help for eligible Georgians with low incomes everywhere outside "
+                     "metro Atlanta, including a Records Restriction Program for clearing "
+                     "eligible records.",
+             "type": EVERYONE,
+             "why": "It's free legal aid in all 43 counties, and its Records Restriction "
+                    "Program helps people with records."},
+            {"name": "Record restriction: how to apply", "agency": "Georgia courts",
+             "url": "https://georgiacourts.gov/record-restrictions-expungement/",
+             "desc": "Official guidance on requesting a record restriction (often called "
+                     "expungement) yourself.",
+             "type": REENTRY,
+             "why": "Restricting a record can remove it from most employer background "
+                    "checks, and this is the official how-to."},
+            {"name": "Record restriction",
+             "agency": "Georgia Justice Project (community organization)",
+             "url": "https://www.gjp.org/record-restriction-expungement/",
+             "desc": "Guidance on restricting (sealing) criminal records in Georgia.",
+             "type": REENTRY,
+             "why": "A client-provided organization's plain-language guide to clearing "
+                    "records."},
+            {"name": "Reentry coordinators",
+             "agency": "Georgia Department of Community Supervision",
+             "url": "https://dcs.georgia.gov/node/17116",
+             "desc": "For people on probation or parole: coordinators connect people with "
+                     "housing, employment and mentoring. Local coordinators serve Bryan, "
+                     "Burke, Chatham, Columbia, Evans, Liberty, Long, McIntosh, Richmond and "
+                     "Tattnall counties; people in other counties can request help by email "
+                     "through the linked page.",
+             "type": REENTRY,
+             "why": "They connect people under supervision with local services."},
         ],
     },
     "Education & Digital Skills": {
         "query": "GED and adult education, college and vocational training, computer and "
                  "digital skills classes",
         "links": [
-            ("Adult Education", "Technical College System of Georgia",
-             "https://tcsg.edu/?p=65990",
-             "Free classes to prepare for the GED or HiSET and to build reading, writing "
-             "and math skills, offered through Georgia's technical colleges."),
-            ("Adult Education", "Savannah Technical College",
-             "https://savannahtech.edu/?p=312",
-             "Free GED preparation and other adult education classes in Bryan, Chatham, "
-             "Effingham and Liberty counties, in person or online."),
+            {"name": "Adult Education", "agency": "Technical College System of Georgia",
+             "url": "https://tcsg.edu/?p=65990",
+             "desc": "Free classes to prepare for the GED or HiSET and to build reading, "
+                     "writing and math skills, offered through Georgia's technical colleges.",
+             "type": EVERYONE,
+             "why": "A GED is a common need after release, and these classes are free and "
+                    "available statewide.",
+             "link_only": "The Technical College System of Georgia runs the state's public "
+                          "technical colleges. Its adult education classes are open to anyone "
+                          "16 or older without a high school diploma; it is not a reentry "
+                          "program."},
+            {"name": "Adult Education", "agency": "Savannah Technical College",
+             "url": "https://savannahtech.edu/?p=312",
+             "desc": "Free GED and HiSET preparation classes in Chatham, Bryan, Effingham and "
+                     "Liberty counties, in person or online. Registration starts with an "
+                     "orientation.",
+             "type": EVERYONE,
+             "why": "It offers free GED classes in four of the 43 counties.",
+             "link_only": "Savannah Technical College is a public technical college that is "
+                          "part of the Technical College System of Georgia. Its adult "
+                          "education classes are open to anyone who qualifies; it is not a "
+                          "reentry program."},
+            {"name": "Public libraries: internet and digital skills",
+             "agency": "Georgia Public Library Service",
+             "url": "https://georgialibraries.org/?p=33246",
+             "desc": "Every Georgia public library offers free high-speed internet, and many "
+                     "offer free computer and digital skills classes. Library cardholders "
+                     "can also earn free Google Career Certificates.",
+             "type": EVERYONE,
+             "why": "Job applications and benefits are mostly online, and libraries offer "
+                    "free internet and computer help in every county.",
+             "link_only": "The Georgia Public Library Service is the state agency that "
+                          "supports Georgia's public libraries. Library services are open to "
+                          "everyone; it is not a reentry program."},
         ],
     },
 }
-SKIP_IN_TOPICS = ("annual-statistical-reports",)   # statistical tables, not useful here
+# Documents left out of the "From collected documents" passages: statistical tables and
+# outdated or removed documents (see the removed-sources notes in config/sources.yaml).
+SKIP_IN_TOPICS = ("annual-statistical-reports",
+                  "collaborative-initiatives-returning-citizens",
+                  "strategic-plan-fy-2020",
+                  "gdc.georgia.gov/node/1581",
+                  "reentry-partnership-housing-faq-handoutpdf",
+                  "b2018-belec")
+
+# Community organizations provided by the client: (name, website, source key in
+# config/sources.yaml). Organizations whose sites block automated access are not in
+# sources.yaml, so they appear as links only, with a note on what they do.
+COMMUNITY_ORGS = [
+    ("9to5 Georgia", "https://9to5.org/chapters/georgia/", "community_9to5_georgia"),
+    ("A Better Glynn", "https://abetterglynn.org/", "community_a_better_glynn"),
+    ("Barred Business", "https://barredbusiness.org/", "community_barred_business"),
+    ("Black Men Decide", "https://blackmendecide.com/", "community_black_men_decide"),
+    ("Coalition for the People's Agenda", "https://thepeoplesagenda.org/",
+     "community_peoples_agenda"),
+    ("Collective Renaissance Guild", "https://crgvotes.org/",
+     "community_collective_renaissance"),
+    ("GALEO", "https://galeo.org/", "community_galeo"),
+    ("Georgia Justice Project", "https://www.gjp.org/", "community_georgia_justice_project"),
+    ("Georgia Muslim Voter Project", "https://www.gamvp.org/",
+     "community_ga_muslim_voter_project"),
+    ("Latino Community Fund", "https://latinocf.org/", "community_latino_community_fund"),
+    ("Migrant Equity Southeast", "https://www.migrantequity.org/",
+     "community_migrant_equity_southeast"),
+    ("Peach Concerned Citizens", "https://www.peachconcernedcitizens.com/",
+     "community_peach_concerned_citizens"),
+    ("ProGeorgia", "https://www.progeorgia.org/", "community_progeorgia"),
+    ("RestoreHER U.S. America", "https://www.restoreher.us/", "community_restoreher"),
+    ("Women on the Rise Georgia", "https://womenontherisega.org/",
+     "community_women_on_the_rise"),
+]
+# What each link-only organization does (shown under the list).
+COMMUNITY_LINK_ONLY = {
+    "Barred Business": "An Atlanta-based organization founded in 2020 by formerly "
+                       "incarcerated Black women. It works with justice-impacted people "
+                       "through organizing, policy advocacy and civic engagement, and runs a "
+                       "reentry and economic empowerment program for women.",
+}
 
 
 def label(metric: str) -> str:
@@ -451,6 +656,30 @@ def show_passage(r):
     if r["note"]:
         st.caption(r["note"])
     st.divider()
+
+
+def show_program(p):
+    """One key program: link, description, why it's included, and any link-only note."""
+    st.markdown(f"**[{p['name']}]({p['url']})** · {p['agency']}  \n{p['desc']}")
+    st.caption(p["why"])
+    if p.get("link_only"):
+        st.caption(f"**Link only.** {p['link_only']} {LINK_ONLY_NOTE}")
+
+
+def community_organizations():
+    st.subheader("Community organizations")
+    st.caption("Trusted community groups. " + COMMUNITY_VIEWS)
+    cols = st.columns(3)
+    link_only = []
+    for i, (name, url, key) in enumerate(COMMUNITY_ORGS):
+        mark = ""
+        if key not in SOURCES_BY_KEY:
+            mark = " *"
+            link_only.append(name)
+        cols[i % 3].markdown(f"[{name}]({url}){mark}")
+    for name in link_only:
+        about = COMMUNITY_LINK_ONLY.get(name, "")
+        st.caption(f"\\* **{name} (link only).** {about} {LINK_ONLY_NOTE}")
 
 
 # ---------- live panels (refresh themselves) ----------
@@ -793,12 +1022,14 @@ def reentry_resources(as_of):
 
     st.subheader("Key programs")
     if info["links"]:
-        for name, agency, url, desc in info["links"]:
-            st.markdown(f"**[{name}]({url})** · {agency}  \n{desc}")
+        for p in info["links"]:
+            show_program(p)
         st.caption("Program descriptions summarize each organization's own page, linked "
                    "above. The linked pages are the official source.")
     else:
         st.info("No programs have been added for this topic yet.")
+
+    community_organizations()
 
     st.subheader("From collected documents")
     with st.spinner("Finding related passages. The first time takes longer."):
@@ -806,8 +1037,8 @@ def reentry_resources(as_of):
     if not results:
         st.info("No related passages yet. New sources are added as the pipeline collects them.")
         return
-    st.caption("Closest matches from state reports and community organizations, each linked "
-               "to its source. Community pages are perspective, not official information.")
+    st.caption("Passages found automatically in the collected documents, each linked to its "
+               "source. " + COMMUNITY_VIEWS)
     for r in results:
         show_passage(r)
 
@@ -823,6 +1054,8 @@ def whats_new(as_of):
 def sources_page(as_of):
     st.header("Sources")
     df = pd.DataFrame(sources())
+    if not df.empty:
+        df = df[df["key"].isin(SOURCES_BY_KEY)]   # only sources currently in sources.yaml
     if df.empty:
         st.info("No sources loaded. Start the pipeline once to register them.")
         return
@@ -848,9 +1081,10 @@ def footer():
         "**About this data.** Statistics come from the Georgia Department of Corrections "
         "(Friday Report; Inmate Release by County; 3-Year Felony Reconviction reports) and the "
         "U.S. Census Bureau (county and state population estimates). Reentry resources link to "
-        "Georgia state agencies and community organizations; community pages are perspective, "
-        "not official information. Every figure links to its source document, and the Sources "
-        "page lists every source with its address. This dashboard is independent and not "
+        "Georgia state agencies, regional and local governments, and community organizations. "
+        + COMMUNITY_VIEWS + " Some linked websites block automated access and are shown as "
+        "links only. Every figure links to its source document, and the Sources page lists "
+        "every collected source with its address. This dashboard is independent and not "
         "affiliated with any agency or organization listed. Check figures against the original "
         "documents before citing them.")
 

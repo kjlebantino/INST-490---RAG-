@@ -149,6 +149,8 @@ SELECT DISTINCT ON (o.metric, o.county_fips, o.period)
 FROM observations o JOIN documents d ON d.id = o.document_id
 ORDER BY o.metric, o.county_fips, o.period, o.observed_at DESC, o.id DESC;
 
+-- Measures. A granularity containing the word "county" puts a measure on the
+-- County trends and Compare counties pages.
 INSERT INTO metric_definitions (metric, unit, granularity, definition) VALUES
  ('gdc_rel_clemency_with_probation','count','statewide monthly',
   'Releases from GDC prisons by Board of Pardons and Paroles action (parole, reprieve, commutation, or transfer before sentence expiration) followed by probation. Source: GDC Friday Report page MO-02. Recent months are revised weekly.'),
@@ -166,9 +168,25 @@ INSERT INTO metric_definitions (metric, unit, granularity, definition) VALUES
  ('gdc_rel_pct_clemency','percent','statewide monthly','Share of releases by clemency.'),
  ('gdc_rel_pct_maxout','percent','statewide monthly','Share of releases by max-out.'),
  ('prison_releases_home_county','count','county calendar-year',
-  'Releases from GDC prisons, by the released person''s home county. Source: GDC total prison releases by home county.'),
- ('reconviction_rate_3yr','percent','statewide or county',
-  'GDC definition: felony reconviction within three years of release. No parser yet.');
+  'Releases from GDC prisons, by the released person''s home county. Source: GDC Inmate Release by County - Calendar Year.'),
+ ('county_population','count','population yearly',
+  'Resident population estimate on July 1 of each year. Source: U.S. Census Bureau county population estimates. Each yearly release revises the earlier years.'),
+ ('reconviction_rate_3yr','percent','statewide yearly',
+  'Share of people released from GDC facilities (all facility types) convicted of a new felony within three years. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_private','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from private prisons. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_state_prison','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from state prisons and IBCs. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_county_ci','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from county correctional institutions. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_transition','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from transition centers. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_female_all','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from all female facilities. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_female_state_prison','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from female state prisons and IBCs. Period is the release year. Source: GDC 3-Year Reconviction report.'),
+ ('reconviction_rate_3yr_female_transition','percent','statewide yearly',
+  '3-year felony reconviction rate, releases from female transition centers. Period is the release year. Source: GDC 3-Year Reconviction report.');
 
 -- Database users. The pipeline can add data but never change or delete history;
 -- the dashboard only reads (plus queuing "check now" requests and expert submissions).
